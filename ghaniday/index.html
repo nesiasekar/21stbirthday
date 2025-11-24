@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ghani!</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="backsound" loop>
+        <source src="you.mp3" type="audio/mpeg">
+    </audio>
+
+    <header class="hero-container" id="home">
+        <nav class="top-nav">
+            <div class="logo">GHANI'S DAY</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#wishes">Wishes</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+            <div class="music-control" onclick="toggleMusic()">
+                <span>🎵</span>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <h1 class="main-title">HAPPY<br>BIRTHDAY</h1>
+
+           
+            <div class="center-stage">
+                <div class="character-container" id="mainCharacter">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2682/2682340.png" alt="Cute Cake" class="hero-img">
+                </div>
+
+                <div class="hidden-message" id="hiddenMsg">
+                    <h2>Hi, Birthday Boy!</h2>
+                    <p>Yeyy Happy Birthday, Ghani! Celebrating you for the 4th year in a row feels so special. i’m so proud of your personal growth and the effort you've put into us. thank you for being you. wuff you so much!</p>
+                </div>
+            </div>
+
+            <div class="bottom-bar">
+                <p id="briefText">i have special gift for u press this button</p>
+                <button id="actionBtn" class="sky-btn">PRESS THIS BUTTON 🍰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="wishes-section" id="wishes">
+        <div class="section-header">
+            <h2>Wishes for You</h2>
+            <p>For your 21st Birthday.</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="konser.jpeg" alt="Foto 1">
+                </div>
+                <div class="card-content">
+                    <h3>Always Healthy</h3>
+                    <p>Our first motionime together, kamu harus sehat biar tahun ini kita ke motionime lagi</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="bunga.jpeg" alt="Foto 2">
+                </div>
+                <div class="card-content">
+                    <h3>Be Happy</h3>
+                    <p>Kamu happy terus yaaw</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <img src="hehe.jpeg" alt="Foto 3">
+                </div>
+                <div class="card-content">
+                    <h3>Wuff You</h3>
+                    <p>yeyy pibesdeyy yaw</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="countdown-section">
+        <div class="countdown-wrapper">
+            <h2 id="countdownTitle">Menuju Level Up!</h2>
+            
+            <div class="timer-container" id="timerBox">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <p>Days</p>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <p>Hours</p>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <p>Mins</p>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <p>Secs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <h2>Our Moments</h2>
+        </div>
+        
+        <div class="polaroid-grid">
+            <div class="polaroid">
+                <img src="birthday2022.jpeg" alt="Foto">
+                <p>2022 Ghani's Birthday</p>
+            </div>
+            <div class="polaroid">
+                <img src="birthday2023.jpeg" alt="Foto">
+                <p>2023 Ghani's Birthday</p>
+            </div>
+            <div class="polaroid">
+                <img src="birthday2024.jpeg" alt="Foto">
+                <p>2024 Ghani's Birthday</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p> aku buat sendiri lohh .... </p>
+        <br> 
+        <p>With love nesia </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        const targetDate = new Date("Nov 25, 2025 00:00:00").getTime();
+
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+
+            if(document.getElementById("days")) {
+                document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }
+
+            if (distance < 0) {
+                clearInterval(timerInterval);
+                
+    
+                if(document.getElementById("days")) {
+                    document.getElementById("days").innerText = "00";
+                    document.getElementById("hours").innerText = "00";
+                    document.getElementById("minutes").innerText = "00";
+                    document.getElementById("seconds").innerText = "00";
+                    
+                    const title = document.getElementById("countdownTitle");
+                    title.innerText = "IT'S GHANI'S DAY!";
+                    title.style.color = "#473472"; 
+                }
+
+                triggerConfetti();
+            }
+        }, 1000);
+
+        // Fungsi Confetti
+        function triggerConfetti() {
+            var duration = 20 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 999 };
+
+            function randomInOut(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInOut(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInOut(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        window.onload = function() {
+            var audio = document.getElementById("backsound");
+            
+            audio.volume = 0.3; 
+
+            setTimeout(function() {
+                alert("Hey!");
+                alert("Happy Birthday Ghani! 🎈");
+                alert("from ur gf -nes 💙");
+                alert("before explore this web press the music icon yaw");
+            }, 800);
+        }
+
+        document.body.addEventListener('click', function() {
+            var audio = document.getElementById("backsound");
+            if (audio.paused) {
+                audio.play();
+            }
+        }, { once: true });
+
+        function toggleMusic() {
+            var audio = document.getElementById("backsound");
+            if (audio.paused) {
+                audio.play();
+            } else {
+                audio.pause();
+            }
+        }
+
+
+        const btn = document.getElementById('actionBtn');
+        const character = document.getElementById('mainCharacter');
+        const hiddenMsg = document.getElementById('hiddenMsg');
+        const briefText = document.getElementById('briefText');
+
+        btn.addEventListener('click', function() {
+            character.classList.toggle('slide-active');
+            hiddenMsg.classList.toggle('reveal');
+
+            if (character.classList.contains('slide-active')) {
+                btn.innerHTML = "CLOSE ✖️";
+                btn.style.background = "#e74c3c"; 
+                briefText.innerHTML = "Make a wish and blow the candle!";
+            } else {
+                btn.innerHTML = "PRESS THIS BUTTON 🍰";
+                btn.style.background = "var(--text-dark)"; 
+                briefText.innerHTML = "i have special gift for u press this button..";
+            }
+        });
+    </script>
+</body>
+</html>
